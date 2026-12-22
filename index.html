@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><title>缸</title>
+<meta name="claude:search" content="缸：Escape From Park 的写实怪诞养殖游戏。直立雨林缸里养着蚰蜒、鞭蛛、寄生蜗牛等虚构生物。玩家把它们拿在手里转着看、抚摸、喂食、捏死，收集图鉴、接委托、升级、买卵和布置。Realistic grotesque creature terrarium, body horror pet sim, collection game.">
+<meta name="description" content="客厅里有一个缸，前一个房客留下的。养它们，或者别的什么。手机电脑都能玩。">
+<meta property="og:title" content="缸"><meta property="og:description" content="客厅里有一个缸，前一个房客留下的。不要数它们。"><meta property="og:type" content="website"><meta property="og:image" content="assets/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" sizes="48x48" href="assets/icon-48.png"><link rel="icon" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="缸">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<main id="app">
+<canvas id="c" aria-label="生态缸"></canvas><div id="vig"></div><canvas id="blood"></canvas>
+<section id="hud" hidden><div class="top"><div id="tl"><button id="life" aria-label="生命总览"><b id="ln" class="mo">0</b><span><em>个生命</em><i id="lh"></i></span><span id="ld"></span></button><button id="me" aria-label="点数和等级"><span id="pv"></span></button></div><div class="r" id="tr"></div></div><button id="tick"><i></i><span></span><em>去看</em></button><div class="dock" id="dock"></div></section>
+<section id="cin" hidden><div class="cb t"></div><div class="cb b"><p id="cap"></p><div><button class="pill" id="cg">拿起来</button><button class="pill g" id="cx">离开</button></div></div></section>
+<section id="vit" hidden><header id="vih"></header><div id="vib"></div></section>
+<section id="hand" hidden><div class="top"><div id="hn"><b></b><button id="nk">取名</button><span></span><div id="mt"></div></div><div class="r" id="hr"></div></div><div id="warm" hidden><span id="wt"></span><u><s></s></u></div><div class="dock" id="hd"></div></section>
+<p id="say" aria-live="polite"></p>
+<section id="ed" hidden><p id="edp"></p><div id="edr"></div><div class="o"><button class="pill g" id="e1">转</button><button class="pill g" id="e2">大</button><button class="pill g" id="e3">小</button><button class="pill g" id="e4">收起</button><button class="pill" id="ok">完成</button></div></section>
+<section id="sheet" class="sheet" hidden><div class="in" id="sh"></div></section>
+<section id="book" hidden><div id="bkg"></div><svg id="bks" aria-hidden="true"></svg><div id="bkl"></div><header id="bkh"></header><div id="bkm"></div></section>
+<section id="ask" hidden></section><section id="pic" hidden></section>
+<div id="toast" role="status"></div><div id="fing" hidden></div><div id="tip" hidden></div>
+<section id="home" hidden><div><h1>缸</h1><p id="hs"></p></div><nav><button id="go"></button><div class="sm" id="hm"></div></nav></section>
+<section id="intro" hidden></section><div id="dark"></div>
+</main>
+<div id="splash" aria-label="Escape From Park"><img src="assets/logo.webp" alt="Escape From Park" draggable="false"><div class="glow" aria-hidden="true"></div><i></i><div class="note"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30v-6a16 16 0 0 1 32 0v6M8 28h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1a4 4 0 0 1-4-4zM40 28h-5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1a4 4 0 0 0 4-4z"/></svg><b>建议佩戴耳机游玩</b><em>Headphones recommended</em><div class="warn"><p>本游戏含有写实的怪异肢体、眼睛和口腔，<br>伤害虚构生物的画面、扭曲的惨叫、<br>摇晃的镜头和突然变暗的灯光。<br>容易不适的玩家不建议游玩。</p></div></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<script type="module" src="js/main.js"></script></body></html>
