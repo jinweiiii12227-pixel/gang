@@ -10,6 +10,6 @@ Escape From Park 的写实怪诞养殖游戏。把一颗卵捂热，放进缸里
 - `js/life.js` 生物在缸里的行为：找吃的、打架、求偶、蜕皮、产卵、死
 - `js/hand.js` 拿在手里：转、摸、喂、刺、电、捏，还有捂卵
 - `js/book.js` 观察笔记和分享图
-- `js/tank.js` 缸、灯光、布景
+- `js/tank.js` 四面都能看的玻璃缸、地形、灯光、布景
 
 改之前先看 `HANDOFF.md`。素材授权在 `LICENSES.txt`。

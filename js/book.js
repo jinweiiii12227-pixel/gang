@@ -4,7 +4,7 @@ import * as K from './tank.js';
 import * as L from './life.js';
 import * as snd from './sound.js';
 import { TYPES, DEX } from './species.js';
-import { LABEL, VAR, FOOD, TRUST, DEATH, EV, TYPE } from './story.js';
+import { HABIT, LABEL, VAR, FOOD, TRUST, DEATH, EV, TYPE } from './story.js';
 import { icon } from './icons.js';
 const $ = i => document.getElementById(i), PAPER = '#cdd3c3', INK = '#17211c', RED = '#b8341f', SITE = 'gang-dun.vercel.app';
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
@@ -32,7 +32,7 @@ export async function open(k) {
   const g = await make(k, S().dex[k].albv), t = k.slice(0, -1), x = S().dex[k], T_ = TYPES[t], kn = known(), at = kn.indexOf(k); x.r = 1; if (B.g) IS.remove(B.g); B.g = g; B.k = k; B.t = 0; B.auto = 1; IS.add(g); $('book').hidden = false; $('book').className = 'pg'; const mv = d => () => { snd.page(); open(kn[(at + d + kn.length) % kn.length]); };
   $('bkh').replaceChildren(btn('back', '目录', () => { snd.page(); index(); }), el('span', 'mo pn', `${at + 1} / ${kn.length}`), btn('left', '上一页', mv(-1)), btn('right', '下一页', mv(1)), btn('share', '分享', () => share(k)));
   const m = $('bkm'); m.replaceChildren(); const inf = el('div', 'inf'), hd = el('div', 'hd'); hd.append(el('span', 'mo', no(k)), el('h3', '', DEX[k][0]), el('em', '', VAR[k.slice(-1)] + (x.alb ? '，见过白化' : ''))); inf.append(hd, el('p', 'nt', DEX[k][1])); if (x.t) inf.append(el('p', 'nt r', TRUST[t]));
-  const wv = el('div', 'wv'), c = el('canvas'), pb = btn('play', '听它的声音', () => { snd.cry(500 / Math.sqrt(T_.size), .25, T_.voice, .5); B.pl = 1; }); c.width = 600; c.height = 80; wv.append(pb, c); B.wc = c.getContext('2d'); B.seed = keys.indexOf(k) + 1; inf.append(wv); const dl = el('dl'); for (const [a, b] of [['体长', cm(t) + ' 厘米'], ['住在', T_.dom === 'wall' ? '岩壁' : '水里'], ['吃', eats(t)], ['怕', eaten(t)], ['孵出过', x.n + ' 只'], ['看过的死法', Object.keys(DEATH).map(d => x.d.includes(d) ? DEATH[d] : '？').join('、')]]) { const r = el('div'); r.append(el('dt', '', a), el('dd', '', b)); dl.append(r); } inf.append(dl); m.append(inf); m.scrollTop = 0;
+  const wv = el('div', 'wv'), c = el('canvas'), pb = btn('play', '听它的声音', () => { snd.cry(500 / Math.sqrt(T_.size), .25, T_.voice, .5); B.pl = 1; }); c.width = 600; c.height = 80; wv.append(pb, c); B.wc = c.getContext('2d'); B.seed = keys.indexOf(k) + 1; inf.append(wv); const dl = el('dl'); for (const [a, b] of [['体长', cm(t) + ' 厘米'], ['住在', T_.dom === 'wall' ? '陆地' : '水里'], ['习性', HABIT[t]], ['吃', eats(t)], ['怕', eaten(t)], ['孵出过', x.n + ' 只'], ['看过的死法', Object.keys(DEATH).map(d => x.d.includes(d) ? DEATH[d] : '？').join('、')]]) { const r = el('div'); r.append(el('dt', '', a), el('dd', '', b)); dl.append(r); } inf.append(dl); m.append(inf); m.scrollTop = 0;
   labels(t); size();
 }
 // 四个标签放哪个角：让引线最短、互不交叉、不穿过身体中间
