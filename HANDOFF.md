@@ -19,5 +19,7 @@
 ## 还没做
 - 生物只有 36 种，目标 300 种以上；形状还要逐只打磨。
 - 真手机的流畅度和声音还没试过。
-- 分享图的预览图网址（`og:image`）是相对路径，部署后要改成完整网址，社交平台才抓得到。
-- 分享图底部写的是工作室网址，有了自己的网址后改 `js/book.js` 的 `SITE`。
+
+## 上线
+- 网址 https://gang-dun.vercel.app ，Vercel 项目 `gang`，推到 `main` 就自动部署。
+- 换网址时要一起改：`index.html` 的 `og:image`、`og:url`，`js/book.js` 的 `SITE`，工作室主页的 `app.js` 和 `content.json`。

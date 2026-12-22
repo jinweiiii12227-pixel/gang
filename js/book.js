@@ -6,7 +6,7 @@ import * as snd from './sound.js';
 import { TYPES, DEX } from './species.js';
 import { LABEL, VAR, FOOD, TRUST, DEATH, EV, TYPE } from './story.js';
 import { icon } from './icons.js';
-const $ = i => document.getElementById(i), PAPER = '#cdd3c3', INK = '#17211c', RED = '#b8341f', SITE = 'escape-from-park.vercel.app';
+const $ = i => document.getElementById(i), PAPER = '#cdd3c3', INK = '#17211c', RED = '#b8341f', SITE = 'gang-dun.vercel.app';
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 export const IS = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 50); let R, S, size, back; export const B = { k: '', g: null }; const thumbs = {}, keys = Object.keys(DEX), flat = ['scut', 'whip', 'finger', 'velvet'], v = new T.Vector3(), w = { scut: 1.2, whip: 1.45, hopper: 1, snail: .98, face: 1.12 };
 export function init(r, st, sz, onBack) {
