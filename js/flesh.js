@@ -79,3 +79,6 @@ if(uShed>.5){diffuseColor.a=(.1+fr*.6)*uFade;outgoingLight=outgoingLight*.5+vec3
   };
   m.customProgramCacheKey = () => 'flesh'; return m;
 }
+
+// 只输出「身体的哪一点」，给引线标注用
+export const pickMaterial = (u, side) => new T.ShaderMaterial({ uniforms: u, side, vertexShader: DEFORM + `varying vec3 q;void main(){vec3 t=aE.w>0.?deform(aE.xyz,aM.w,aQ.z)+eyeOut(aE)+(position-aE.xyz)*(1.+uBulge)*eyeBig(aE):deform(position,aM.w,aQ.z);q=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(t,1.);}`, fragmentShader: 'varying vec3 q;void main(){gl_FragColor=vec4(q/4.8+.5,1.);}' });

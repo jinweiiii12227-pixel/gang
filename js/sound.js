@@ -45,3 +45,6 @@ export const aftermath = () => { tone(6900, 6850, 5, 'sine', .035, .2, 12000); t
 export const purr = p => { tone(70 + p * 20, 66, .16, 'sawtooth', .05 + p * .03, 0, 320); }; export const page = () => noise(.16, 1800, .3, .8, 0, 700); export const rise = () => [392, 494, 587, 784].forEach((f, i) => tone(f, f, .7, 'sine', .09, i * .1)); export const wash = () => { noise(1.1, 1300, .4, .6); noise(.9, 2600, .2, .8, .1); };
 export const heart = () => { tone(58, 36, .16, 'sine', .4, 0, 300); tone(50, 32, .2, 'sine', .3, .18, 300); };
 export const thock = () => { tone(340, 180, .05, 'sine', .3, 0, 1400); noise(.03, 1500, .3, 3); }; export const ping = () => { tone(1180, 1175, .5, 'sine', .05, 0, 6000); tone(1770, 1765, .35, 'sine', .025, .06, 6000); }; export const crack = () => { for (let i = 0; i < 4; i++) noise(.025, 2600 + Math.random() * 1500, .4, 4, i * .05 + Math.random() * .03); };
+
+export const tap = () => { tone(300 * j(), 170, .055, 'sine', .11, 0, 900); noise(.025, 2400, .05, 1.2); }; export const deny = () => { tone(130, 95, .11, 'triangle', .16, 0, 500); tone(120, 88, .12, 'triangle', .13, .09, 500); };
+let vib = 1; export const setVib = v => { vib = v; }, buzz = p => { if (vib) try { navigator.vibrate?.(p); } catch {} };

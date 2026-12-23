@@ -54,9 +54,9 @@ function die(how) {
   const c = H.c; H.kind = ''; H.dead = .001; H.how = how; const B = c.t.blood; app.style.transform = '';
   if (how === 'press') { voice(1, 1); snd.squeezeStop(1); H.state = 'cut'; H.cut = .13; } else { voice(1, 1); snd.hush(0); shake = .8; if (how === 'shock') { snd.burst(); spill(v.set(0, 0, .2), 14, '#1a1410', .6); } else lens(B, 1); H.state = 'gone'; c.flat = 0; for (const m of H.u) m.uHurt.value = 1; c.die(how); say('dead', c, how); }
 }
-function pop() { const c = H.c, B = c.t.blood; H.state = 'gone'; H.p = 1; c.flat = .8; H.e1 = H.e2 = 1; c.t.voice === 'bug' && snd.crunch(); snd.burst(); snd.aftermath(); shake = 1; for (const d of [-1, 1]) { v3.set(0, 0, d * .5 * fit[c.type]).applyQuaternion(spin.quaternion); spill(v3, 42, B, 1.5, v3.clone().normalize()); } spill(v.set(0, 0, .15), 22, '#6a1f1a', .9, null, 1.5); lens(B, 2); H.bloody = 1; H.pk = 0; if (fA) for (const f of [fA, fB]) f.material.userData.u.uHurt.value = .8; navigator.vibrate?.([40, 30, 120]); c.die('press'); say('dead', c, 'press'); setTimeout(() => snd.hush(0), 3500); }
+function pop() { const c = H.c, B = c.t.blood; H.state = 'gone'; H.p = 1; c.flat = .8; H.e1 = H.e2 = 1; c.t.voice === 'bug' && snd.crunch(); snd.burst(); snd.aftermath(); shake = 1; for (const d of [-1, 1]) { v3.set(0, 0, d * .5 * fit[c.type]).applyQuaternion(spin.quaternion); spill(v3, 42, B, 1.5, v3.clone().normalize()); } spill(v.set(0, 0, .15), 22, '#6a1f1a', .9, null, 1.5); lens(B, 2); H.bloody = 1; H.pk = 0; if (fA) for (const f of [fA, fB]) f.material.userData.u.uHurt.value = .8; snd.buzz([40, 30, 120]); c.die('press'); say('dead', c, 'press'); setTimeout(() => snd.hush(0), 3500); }
 // 一颗眼睛先撑不住
-function eyePop(first) { const c = H.c, at = eyeAt(first); snd.squish(1); snd.stab(); snd.burst(); voice(1, .8); spill(at, 16, c.t.blood === '#6a6f1e' ? '#6a1010' : c.t.blood, .8); shake = Math.max(shake, .7); H.hit = .07; H.bloody = Math.max(H.bloody, .4); navigator.vibrate?.(50); say('eye', first); }
+function eyePop(first) { const c = H.c, at = eyeAt(first); snd.squish(1); snd.stab(); snd.burst(); voice(1, .8); spill(at, 16, c.t.blood === '#6a6f1e' ? '#6a1010' : c.t.blood, .8); shake = Math.max(shake, .7); H.hit = .07; H.bloody = Math.max(H.bloody, .4); snd.buzz(50); say('eye', first); }
 export const down = () => !!H.kind;
 /* 每帧 */
 let sx = 0;
