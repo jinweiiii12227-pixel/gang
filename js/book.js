@@ -9,7 +9,7 @@ import { icon } from './icons.js';
 import { pick, find, layout } from './label.js';
 const $ = i => document.getElementById(i), PAPER = '#cdd3c3', INK = '#17211c', RED = '#b8341f', SITE = 'gang-dun.vercel.app';
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-export const IS = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 50); let R, S, size, back; export const B = { k: '', g: null }; const thumbs = {}, keys = Object.keys(DEX), flat = ['scut', 'whip', 'finger', 'velvet'], v = new T.Vector3(), w = { scut: 1.42, whip: 1.62, hopper: 1, snail: .98, face: .86 }, CARD = { face: .7, opa: .84, velvet: .92 }, YAW = { face: .32, eye0: 1.12, eye1: -1.0, eye2: 1.12 };
+export const IS = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 50); let R, S, size, back; export const B = { k: '', g: null }; const thumbs = {}, keys = Object.keys(DEX), flat = ['scut', 'whip', 'finger', 'velvet'], v = new T.Vector3(), w = { scut: 1.42, whip: 1.62, hopper: 1, snail: .98, face: .86 }, CARD = { face: .7, opa: .84, velvet: .92 }, YAW = { face: .32, eye0: .78, eye1: -.72, eye2: .95 };
 export function init(r, st, sz, onBack) {
   R = r; S = st; size = sz; back = onBack; IS.environment = K.scene.environment; IS.environmentIntensity = 1.25; IS.background = new T.Color(PAPER); const a = new T.DirectionalLight('#fff6e6', 3.4), b = new T.DirectionalLight('#a9c8d8', 1.4); a.position.set(2.5, 6, 4); b.position.set(-4, 2, -3); IS.add(a, b, new T.HemisphereLight('#f0f4ea', '#8c8f7c', 1.5));
   // 脚下的影子

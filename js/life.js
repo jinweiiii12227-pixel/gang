@@ -1,6 +1,6 @@
 // 生物：身体、习性、互吃、生长、死亡
 import * as T from 'three';
-import { fleshMaterial } from './flesh.js';
+import { fleshMaterial, setSkin } from './flesh.js';
 import { TYPES, RARE } from './species.js';
 import { scene, geo, gY, gN, COVER, OBS, HX, HZ, WL, TOP, MOB } from './tank.js';
 import * as snd from './sound.js';
@@ -16,8 +16,8 @@ export function body(type, v) { v = +v;
   })();
 }
 export function dress(b, type) {
-  const t = TYPES[type], o = new T.Group(), mats = []; const add = (g, m, ro) => { const u = m.userData.u; u.uHinge.value = b.hinge; u.uAxis.value = b.axis; u.uWave.value.set(...t.wave); u.uLimb.value = t.limb || 0; u.uPer.value = t.per || 0; u.uPul.value = t.pul || 0; const h = new T.Mesh(g, m); h.renderOrder = ro; h.castShadow = t.tier > 0; h.receiveShadow = true; h.frustumCulled = false; o.add(h); mats.push(u); };
-  if (b.i) add(b.i, fleshMaterial(), 1); add(b.g, fleshMaterial({ clear: b.clear, pupil: t.pupil }), 2); o.userData.u = mats; return o;
+  const t = TYPES[type], o = new T.Group(), mats = []; let mI = null; const add = (g, m, ro) => { const u = m.userData.u; u.uHinge.value = b.hinge; u.uAxis.value = b.axis; u.uWave.value.set(...t.wave); u.uLimb.value = t.limb || 0; u.uPer.value = t.per || 0; u.uPul.value = t.pul || 0; setSkin(u, m === mI ? 'raw' : t.skin); const h = new T.Mesh(g, m); h.renderOrder = ro; h.castShadow = t.tier > 0; h.receiveShadow = true; h.frustumCulled = false; o.add(h); mats.push(u); };
+  if (b.i) { mI = fleshMaterial(); add(b.i, mI, 1); } add(b.g, fleshMaterial({ clear: b.clear, pupil: t.pupil }), 2); o.userData.u = mats; return o;
 }
 export const flesh = d => { const m = fleshMaterial(); m.userData.u.uLimb.value = .16; const h = new T.Mesh(geo(d), m); h.userData.live = m.userData.u; return h; };
 /* 世界状态 */

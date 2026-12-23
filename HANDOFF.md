@@ -30,3 +30,7 @@
 ## 上线
 - 网址 https://gang-dun.vercel.app ，Vercel 项目 `gang`，推到 `main` 就自动部署。
 - 换网址时要一起改：`index.html` 的 `og:image`、`og:url`，`js/book.js` 的 `SITE`，工作室主页的 `app.js` 和 `content.json`。
+- 皮肤：`flesh.js` 的 `SKIN` 有六种（人皮、黏液、绒毛、甲壳、果冻、生肉），每科在 `TYPES` 里用 `skin` 指定。凹凸图在 `assets/skin/`，是 `tools/skin.py` 自己算出来的，没有外部素材。越红的地方会自动变湿（`gW`）。
+- 眼睛 `eyes` 的 `kind`：不写是人眼，1 是复眼（一格一格），2 是黑珠子。虫不要用人眼，会变可爱。
+- 雕塑加速：`sculpt.js` 把空间切成大格，每格只算附近的形状；`fine` 可以指定一个盒子用更细的格子（脸、牙、嘴）。太细的东西（鳃、须、毛）用 `tubes`，不要用 `prims`，会断。
+- 改了身体之后：重看 `LABEL` 坐标，`assets/how` 和 `assets/cover.jpg`、主页的 `gang-cover.webp` 也要重拍。
